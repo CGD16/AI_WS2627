@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Obsidian/04 - Adversarial Search.md",
+                "file": "Obsidian/03 - Search.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "04 - Adversarial Search"
+              "title": "03 - Search"
             }
           }
         ]
@@ -190,10 +190,11 @@
   },
   "active": "7e44c18d67108b23",
   "lastOpenFiles": [
+    "Obsidian/02 - Prolog.md",
     "Obsidian/03 - Search.md",
+    "Obsidian/05 - Constraint Satisfaction Problems.md",
     "Obsidian/04 - Adversarial Search.md",
     "Screenshot From 2026-11-21 22-17-54.png",
-    "Obsidian/02 - Prolog.md",
     "Obsidian/01 - General Aspects.md",
     "Willkommen.md"
   ]

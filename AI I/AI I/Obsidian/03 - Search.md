@@ -56,10 +56,10 @@ Search Strategies
 	- Optimality: Yes
 - Depth first search
 	- It follows one path as deep as it can go before backtracking to try another branch
-	- Completness: Ja, if b is finite
+	- Completness: Yes, if b is finite
 	- Time complexity: $O(b^m)$
 	- Space complexity: $O(bm)$
-	- Optimality: Nein
+	- Optimality: No
 - Depth limited search
 	- It works just like depth-first search, but stops going deeper once it hits a set depth limit. This prevents it from getting stuck going down infinitely long paths
 	- Completness: Yes
@@ -68,39 +68,39 @@ Search Strategies
 	- Optimality: Yes
 - Iterative deepening search
 	- It runs depth-limited search over and over, increasing the depth limit by one each time until it finds the goal. It combines the low memory of depth-first search with the shortest-path guarantee of breadth-first search for equal step costs
-	- Completness: Yes, if b is finite
+	- Completness: Yes, if $b$ is finite
 	- Time complexity: $O(b^{d+1})$
 	- Space complexity: $O(bd)$
 	- Optimality: Yes
 ### 5.5 Informed Search Strategies
 - Info:
-	- A search algorithm is called informed, if it uses some form of external information (heuristic-value h) - that is not computable from the search problem. h(s) is intended as an estimate the distance between state s and the nearest goal state
-	- h = 0: no overhead at all, completely uninformative.
-	- h = $h^*$ (optimal)
+	- A search algorithm is called informed, if it uses some form of external information (heuristic-value $h$) - that is not computable from the search problem. h(s) is intended as an estimate the distance between state s and the nearest goal state
+	- $h = 0$: no overhead at all, completely uninformative.
+	- $h = h^*$ (optimal)
 	- Admissible
-		- A heuristic (h) is admissible if it never overestimates the actual minimum cost to reach the goal: if $h(s) \leq h^* (s)$ 
+		- A heuristic $h$ is admissible if it never overestimates the actual minimum cost to reach the goal: if $h(s) \leq h^* (s)$ 
 		- How to check
 			- Calculate the actual minimum cost to the goal for every state
 			- Compare each heuristic value with the actual cost
 			- If $(h(s) \leq h^*(s))$ holds for all states, the heuristic is admissible
 	- Consistent
-		- A heuristic (h) is consistent if the heuristic value cannot decrease by more than the cost of the applied action
-		- For all states (s), actions (a), and successor states (s' \in T(s,a))
-			- (h(s)): Heuristic value of the current state
-			- (h(s')): Heuristic value of the successor state
-			- (c(s,a)): Cost of the transition from (s) to (s')  
+		- A heuristic $h$ is consistent if the heuristic value cannot decrease by more than the cost of the applied action
+		- For all states $s$, actions $a$, and successor states $s' \in T(s,a)$
+			- $h(s)$: Heuristic value of the current state
+			- $h(s')$: Heuristic value of the successor state
+			- $c(s,a)$: Cost of the transition from $s$ to $s'$  
 		- How to check
 			- Consider every edge in the graph
-			- Calculate (h(s)-h(s'))
-			- Compare the result with the *edge cost* (c(s,a))
+			- Calculate $h(s)-h(s')$
+			- Compare the result with the *edge cost* $c(s,a)$
 			- If the inequality holds for every edge, the heuristic is consistent.
 
 - Greedy Search
 	- Expand the node that appears to be closest to the goal
 	- ![[Screenshot From 2026-11-21 22-17-54.png]]
 	- Completness: No
-	- Time complexity: O(b^m)
-	- Space complexity: O(b^m)
+	- Time complexity: $O(b^{m})$
+	- Space complexity: $O(b^{m})$
 	- Optimality: No
 
 - A-star
