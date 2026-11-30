@@ -48,11 +48,25 @@ Formalizing binary CSPs
 ### 7.5 CSP as Search (???? tbd könnte eine Search aufgabe werden)
 - **States:** Variable assignments.
 - **Actions:** Extending a current assignment (e.g., assigning another variable).
-- **Goal states:** Consistent (total) assignments, forming the basis for constraint-solving algorithms.
+- **Goal states:** Consistent (total) assignments, forming the basis for constraint-solving algorithms
+
+Improving Backtracking Efficiency
+- using DFS and answering the following questions to improve efficiency
+	1. Which variable should be assigned next? (i.e. a variable ordering heuristic)
+	2. In what order should its values be tried? (i.e. a value ordering heuristic)
+	3. Can we detect inevitable failure early? (for pruning strategies)
+- giving the minimum remaining value $(\{d \in D_v | a \cup \{v \mapsto d\} \text{ is consistent}\}$ by choosing the most constraining variable first, we detect inconsistencies earlier on and thus reduce the size of our search tree
+
+### 7.6 Conclusion & Preview
+-  Constraint networks γ consist of variables, associated with finite domains, and constraints which are binary relations specifying permissible value pairs.
+-  A variable assignment a maps some variables to values. a is consistent if it complies with all constraints. A consistent total assignment is a solution
+- The constraint satisfaction problem (CSP) consists in finding a solution for a constraint network. This has numerous applications including, e.g., scheduling and timetabling
+- Backtracking search assigns variable one by one, pruning inconsistent variable assignments.
+- Variable orderings in backtracking can dramatically reduce the size of the search tree.
+- Value orderings have this potential (only) in solvable subtrees.
 
 
 
-TBD
 
 
 
