@@ -58,18 +58,14 @@ Improving Backtracking Efficiency
 - giving the minimum remaining value $(\{d \in D_v | a \cup \{v \mapsto d\} \text{ is consistent}\}$ by choosing the most constraining variable first, we detect inconsistencies earlier on and thus reduce the size of our search tree
 
 ### 7.6 Conclusion & Preview
--  Constraint networks γ consist of variables, associated with finite domains, and constraints which are binary relations specifying permissible value pairs.
--  A variable assignment a maps some variables to values. a is consistent if it complies with all constraints. A consistent total assignment is a solution
-- The constraint satisfaction problem (CSP) consists in finding a solution for a constraint network. This has numerous applications including, e.g., scheduling and timetabling
-- Backtracking search assigns variable one by one, pruning inconsistent variable assignments.
-- Variable orderings in backtracking can dramatically reduce the size of the search tree.
-- Value orderings have this potential (only) in solvable subtrees.
-
-
-
-
-
-
+-  Constraint networks γ consist of variables, associated with finite domains, and constraints which are binary relations specifying permissible value pairs
+-  A variable assignment a maps some variables to values
+	- $a$ is consistent if it complies with all constraints
+	- A consistent total assignment is a solution
+- The CSP consists in finding a solution for a constraint network
+- Backtracking search assigns variable one by one, pruning inconsistent variable assignments
+- Variable orderings in backtracking can dramatically reduce the size of the search tree
+- Value orderings have this potential (only) in solvable subtrees
 
 ### 8.2 Constraint Propagation/Inference
 Constraint propagation shrinks the set of allowed values (domains) for variables by enforcing constraints iteratively until no more values can be removed
