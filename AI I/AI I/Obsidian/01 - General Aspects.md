@@ -42,8 +42,8 @@ PEAS - describung the task environment (Example: Chess / Medical diagnosis)
 - .... important??
 - reflex agents
 	- takes only the last percept into account when choosing an action 
-	- f(p_1, p_k) = f(p_k) for p_1, ..., p_k \in P 
+	- $f(p_1, p_k) = f(p_k) \text{ for } p_1, ..., p_k \in P$ 
 	- drawback: have no way of keeping track if the state of the environment
 - model-based Agents
 	- ....??? tbd
-- there are reflex, model-based, determinstic, episodic, static discrete, single-agents
+- there are reflex, model-based, deterministic, episodic, static discrete, single-agents

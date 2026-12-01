@@ -43,8 +43,6 @@ Formalizing binary CSPs
 		- **Solution & Satisfiability:** A consistent _total_ (complete) assignment is a _solution_; a constraint network with at least one solution is _solvable_ or _satisfiable_.
 		- **Eliminating Higher-Order Constraints:** Higher-order constraints can be converted into equi-satisfiable binary constraints by introducing auxiliary variables.
 
-
-
 ### 7.5 CSP as Search (???? tbd könnte eine Search aufgabe werden)
 - **States:** Variable assignments.
 - **Actions:** Extending a current assignment (e.g., assigning another variable).
@@ -79,23 +77,37 @@ Tightness
 adding new constrains -> adding new knowledges
 more inference -> less search but comes with a cost 
 
+
+
+- **Inference** means replacing the network γ by a network γ' that is **equivalent** (same solutions) and **tighter** (fewer consistent partial assignments).
+- Inference is used **during backtracking search**, at every recursive call: copy γ, run Inference, and if some domain is empty, return "inconsistent".
+- **Trade-off:** stronger inference gives fewer search nodes but costs more time per node.
+- Assignments are treated as unary constraints (D_v = {d}), so inference sees them
+
+
 ### 8.3 Forward Checking
 Definition
-- FC propagates information about illegal values
+- After assigning v := d, remove from each neighbour
+of v the values that clash with d. 
+- One step, around the last assignment only
 - FC has no Backward check resulting inconsistencies have emerged  (Slide 281) 
 
-better use arc Consistency
-
-
+- **Idea:** once a variable is assigned, delete the neighbors' values that conflict with it.
+- Explaination
+	- It only propagates from **assigned to unassigned** variables.
+	- It is cheap and **sound** (γ and γ' stay equivalent).
+	- It can be computed incrementally: when a new assignment is made, only run the inner loop for that variable.
+	- **Weakness:** it misses conflicts between two _unassigned_ variables. In the example v1<v2<v3 with v1=1, FC leaves D_v2={2,3} and D_v3={3}. The value 3 for v2 is doomed, but FC doesn't notice.
 
 ### 8.4 Arc Consistency
-
-
-
-
-
-
-
+**Definition:** v is arc consistent relative to w if every value of v has a partner in w
+- The network is arc consistent if this holds for **all ordered pairs** (u, v)
+- **It is directed.** u relative to v is not the same as v relative to u.
+- **Intuition:** every value needs a "supporter" on the other side of each constraint.
+- **AC subsumes FC** (it is at least as tight). It propagates in all directions, including between unassigned variables.
+- AC is sound. A value without support cannot be in any solution.
+- **AC does not mean "solved".** An arc consistent network can still have no solution.
+when and in which cases is FC better than Arc?
 
 
 
@@ -103,17 +115,20 @@ better use arc Consistency
 Definition:
 A variable u ∈ V is arc consistent relative to another variable v ∈ V if either Cuv̸ ∈ C, or
 for every value d ∈ Du there exists a value d′ ∈ Dv such that (d,d′) ∈ Cuv .
-2. The constraint network γ is arc consistent if every variable u ∈ V is arc consistent relative
-to every other variable v ∈ V .
-The concept of arc consistency concerns both levels.
- Intuition: Arc consistency ˆ︁= for every domain value and constraint, at least one value on
-the other side of the constraint “works”.
+2. The constraint network γ is arc consistent if every variable u ∈ V is arc consistent relative to every other variable v ∈ V. The concept of arc consistency concerns both levels.
+3. Intuition: Arc consistency = for every domain value and constraint, at least one value on the other side of the constraint “works”.
 
 
 
 ### 8.5 Decomposition: Two Simple Cases
 
 ### 8.6 Cutset Condition
+
+Decomposition 1.0 Disconnected Constraint Graphs
+- Example 6.4 - slide 292
+- Example 6.9
+- Does this enforce arc consistency
+- What's the complexity
 
 ### 8.7 Conclusion & Summary
 
