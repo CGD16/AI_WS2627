@@ -141,5 +141,5 @@ D_c = {1,2,3,4,5,6}
 C: /
 
 Solution: 
-partial Solution: (a,b) = (4,5) or (4, $\perp$)
+partial Solution: (a,b) = (4,5) or (4, $\perp$) vs partial assignment (4, bottom)
 a possible solution = (a,b,c) = ($\perp$, $\perp$, $\perp$) - auch möglich?? 

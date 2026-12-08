@@ -1,0 +1,411 @@
+
+## 1. Propositional Logic
+### Basic connectives
+
+| Symbol  | Name        | Meaning      |
+| :------ | :---------- | :----------- |
+| `¬P`    | Negation    | NOT P        |
+| `P ∧ Q` | Conjunction | P AND Q      |
+| `P ∨ Q` | Disjunction | P OR Q       |
+| `P ⇒ Q` | Implication | If P, then Q |
+| `P ⇔ Q` | Equivalence | P iff Q      |
+| `⊤`     | True        | Always true  |
+| `⊥`     | False       | Always false |
+### Truth conditions
+
+| Formula               | True when                         |
+| --------------------- | --------------------------------- |
+| $\neg P$              | P is false                        |
+| $P \land Q$           | Both P and Q are true             |
+| $P \lor Q$            | At least one is true              |
+| $P \Rightarrow Q$     | P is false or Q is true           |
+| $P \Leftrightarrow Q$ | P and Q have the same truth value |
+**Important:** An implication $P \Rightarrow Q$ is only false when $P = T$ and $Q = F$.
+
+### Important equivalences
+| Equivalence     | Formula                                            |
+| --------------- | -------------------------------------------------- |
+| Implication     | $P \Rightarrow Q \equiv \neg P \lor Q$             |
+| Double negation | $\neg \neg P \equiv P$                             |
+| De Morgan       | $\neg (P \land Q) \equiv \neg P \lor \neg Q$       |
+| De Morgan       | $\neg (P \lor Q) \equiv \neg P \land \neg Q$       |
+| Contraposition  | $P \Rightarrow Q \equiv \neg Q \Rightarrow \neg P$ |
+| Commutativity   | $P \land Q \equiv Q \land P$                       |
+| Commutativity   | $P \lor Q \equiv Q \lor P$                         |
+
+### Validity and satisfiability
+| Property          | Definition                          |
+| ----------------- | ----------------------------------- |
+| Valid (tautology) | True under every assignment         |
+| Satisfiable       | True under at least one assignment  |
+| Unsatisfiable     | False under every assignment        |
+| Falsifiable       | False under at least one assignment |
+Important relationships:
+* Valid $\Rightarrow$ satisfiable. 
+* Unsatisfiable $\Leftrightarrow$ its negation is valid. 
+* A formula can be satisfiable but not valid. 
+* A formula can be falsifiable but not unsatisfiable.
+
+**How to solve:**
+* **To prove validity:** show that all assignments satisfy the formula. 
+* **To disprove validity:** provide one falsifying assignment (counterexample). 
+* **To prove satisfiability:** provide one satisfying assignment. 
+* **To prove unsatisfiability:** show that no assignment satisfies the formula.
+  
+
+### CNF and DNF 
+#### Conjunctive Normal Form (CNF) 
+* AND of OR-clauses. 
+* **Example:** $(P \lor Q) \land (\neg P \lor R)$. 
+
+#### Disjunctive Normal Form (DNF) 
+* OR of AND-terms. 
+* **Example:** $(P \land Q) \lor (\neg P \land R)$. 
+
+#### Useful transformations
+1. Eliminate implications: $P \Rightarrow Q \equiv \neg P \lor Q$. 
+2. Apply De Morgan's laws. 
+3. Remove double negations. 4. Distribute connectives: 
+	* **CNF:** distribute $\lor$ over $\land$. 
+	* **DNF:** distribute $\land$ over $\lor$. 
+	
+Alternative:** A DNF can be constructed from satisfying assignments; a CNF can be constructed from falsifying assignments.
+
+  
+
+## 2. First-Order Logic (Predicate Logic)
+First-order logic extends propositional logic by introducing **objects, predicates, functions and quantifiers**.
+### Basic components
+
+| Component  | Meaning                          | Example                |
+| ---------- | -------------------------------- | ---------------------- |
+| Constant   | Names an object                  | $\text{alice}$         |
+| Variable   | Represents an arbitrary object   | $x, y, z$              |
+| Function   | Maps objects to objects          | $\text{mother}(x)$     |
+| Predicate  | Describes a property or relation | $\text{Person}(x)$     |
+| Quantifier | Specifies how many objects       | $\forall x, \exists x$ |
+### Arity
+The arity specifies how many arguments a symbol takes.
+
+| Symbol           | Arity | Example  |
+| ---------------- | ----- | -------- |
+| Constant         | $0$   | $a$      |
+| Unary function   | $1$   | $f(x)$   |
+| Binary function  | $2$   | $f(x,y)$ |
+| Unary predicate  | $1$   | $P(x)$   |
+| Binary predicate | $2$   | $R(x,y)$ |
+### Quantifiers
+
+| Symbol      | Name        | Meaning             |
+| ----------- | ----------- | ------------------- |
+| $\forall x$ | Universal   | For all $x$         |
+| $\exists x$ | Existential | There exists an $x$ |
+**Examples:**
+* Every person is an animal:
+  $\forall x.\ \text{Person}(x) \Rightarrow \text{Animal}(x)$
+* Some person owns an animal: 
+  $\exists x. \exists y.\ \text{Person}(x) \land \text{Animal}(y) \land \text{Owns}(x, y)$
+* No person is owned:
+  $\forall x.\ \text{Person}(x) \Rightarrow \neg \exists y.\ \text{Owns}(y, x)$
+### Negation of quantifiers
+
+| Formula | Equivalent |
+| --- | --- |
+| $\neg \forall x. P(x)$ | $\exists x. \neg P(x)$ |
+| $\neg \exists x. P(x)$ | $\forall x. \neg P(x)$ |
+**Remember:** Negating a quantifier switches it:
+* $\forall \leftrightarrow \exists$
+* Negate the expression inside.
+### Free and bound variables
+* **Bound variable:** Occurs within the scope of its quantifier.
+* **Free variable:** Not bound by any quantifier.
+Example:
+$\forall x. P(x, y)$
+* $x$: bound variable
+* $y$: free variable
+A formula without free variables is called a **closed formula (sentence)**.
+
+### First-Order Signatures and Models
+A signature specifies the available symbols:
+* Constant symbols
+* Function symbols and their arities
+* Predicate symbols and their arities
+
+A first-order model is written as:
+$\mathcal{M} = \langle D, I \rangle$
+
+| Component | Meaning                       |
+| --------- | ----------------------------- |
+| $D$       | Non-empty universe/domain     |
+| $I$       | Interpretation of all symbols |
+Interpretations:
+* Constants map to elements of $D$.
+* Functions map tuples of domain elements to domain elements.
+* Predicates represent relations over the domain.
+
+Example:
+$D = \mathbb{Z}$
+$I(\text{plus})(x, y) = x + y$
+$I(\text{less}) = \{(x, y) \mid x < y\}$
+An assignment $\varphi$ maps variables to elements of the domain.
+
+## 3. Natural Deduction
+Natural Deduction is a proof system used to demonstrate that a formula logically follows from assumptions.
+A proof consists of:
+1. Assumptions.
+2. Application of inference rules.
+3. A conclusion.
+### Main inference rules
+
+| Rule | Introduction | Elimination |
+| --- | --- | --- |
+| Conjunction $\land$ | $\land I$ | $\land E$ |
+| Disjunction $\lor$ | $\lor I$ | $\lor E$ |
+| Implication $\Rightarrow$ | $\Rightarrow I$ | $\Rightarrow E$ |
+| Negation $\neg$ | $\neg I$ | — |
+| Universal $\forall$ | $\forall I$ | $\forall E$ |
+| Existential $\exists$ | $\exists I$ | $\exists E$ |
+### Important rules explained
+#### Conjunction
+* $\land I$: If you have $P$ and $Q$, conclude $P \land Q$.
+* $\land E$: From $P \land Q$, conclude either $P$ or $Q$.
+#### Disjunction
+* $\lor I$: From $P$, conclude $P \lor Q$.
+* $\lor E$: Use case distinction. If both cases $P$ and $Q$ lead to $R$, then $P \lor Q$ leads to $R$.
+#### Implication
+* $\Rightarrow I$: Assume $P$, derive $Q$, then conclude $P \Rightarrow Q$. Discharge the assumption.
+* $\Rightarrow E$ (Modus Ponens): From $P \Rightarrow Q$ and $P$, conclude $Q$.
+#### Negation
+* $\neg I$: Assume $P$, derive a contradiction $\bot$, conclude $\neg P$.
+* $\text{false}I$: From $P$ and $\neg P$, derive $\bot$.
+#### Universal quantifier
+* $\forall E$: From $\forall x. P(x)$, conclude $P(c)$ for any term $c$.
+* $\forall I$: From $P(c)$, conclude $\forall x. P(x)$, provided $c$ is arbitrary and does not depend on an undischarged assumption.
+#### Existential quantifier
+* $\exists I$: From $P(c)$, conclude $\exists x. P(x)$.
+* $\exists E$: Introduce a fresh constant $c$ for the existential witness, derive the desired conclusion, and ensure $c$ does not occur in the conclusion or other undischarged assumptions.
+### General proof strategy
+
+| Goal                    | Strategy                               |
+| ----------------------- | -------------------------------------- |
+| Prove $P \Rightarrow Q$ | Assume $P$, derive $Q$                 |
+| Prove $\neg P$          | Assume $P$, derive contradiction       |
+| Prove $P \land Q$       | Prove both separately                  |
+| Prove $P \lor Q$        | Prove either side                      |
+| Use $P \Rightarrow Q$   | Derive $P$, then apply $\Rightarrow E$ |
+| Prove $\forall x. P(x)$ | Choose arbitrary $c$, prove $P(c)$     |
+| Prove $\exists x. P(x)$ | Find a witness $c$, prove $P(c)$       |
+**Exam tip:** Always mark assumptions and clearly indicate which assumptions are discharged by introduction rules.
+
+
+## 4. Tableau Calculus
+Tableau Calculus is a proof method that systematically decomposes formulas into simpler formulas. It is commonly used to prove validity or find counterexamples.
+### Basic procedure 
+To prove that $A$ is valid: 
+1. Start with $A^F$ (assume that $A$ is false). 
+2. Apply the tableau rules until all branches are saturated. 
+3. Check whether all branches close. 
+
+| Result                   | Meaning                                  |
+| ------------------------ | ---------------------------------------- |
+| All branches closed      | $A$ is valid                             |
+| At least one open branch | $A$ is not valid                         |
+| Open branch              | Provides a falsifying assignment for $A$ |
+A branch closes if it contains a contradiction, e.g.: $P^T,\ P^F$
+### Propositional tableau rules 
+The following table shows how formulas are decomposed. 
+
+| Formula           | Truth value | Decomposition           |
+| ----------------- | ----------- | ----------------------- |
+| $P \land Q$       | T           | Same branch: $P^T, Q^T$ |
+| $P \land Q$       | F           | Split: $P^F / Q^F$      |
+| $P \lor Q$        | T           | Split: $P^T / Q^T$      |
+| $P \lor Q$        | F           | Same branch: $P^F, Q^F$ |
+| $P \Rightarrow Q$ | T           | Split: $P^F / Q^T$      |
+| $P \Rightarrow Q$ | F           | Same branch: $P^T, Q^F$ |
+| $\neg P$          | T           | $P^F$                   |
+| $\neg P$          | F           | $P^T$                   |
+
+**Important:** 
+* Same branch = both conditions must hold. 
+* Split branches = alternative possibilities. 
+### First-Order tableau rules 
+In addition to propositional rules, quantifiers must be handled. 
+
+| Formula           | Truth value | Rule                                       |
+| ----------------- | ----------- | ------------------------------------------ |
+| $\forall x. P(x)$ | T           | Replace $x$ with an arbitrary term         |
+| $\forall x. P(x)$ | F           | Replace $x$ with a fresh variable/constant |
+| $\exists x. P(x)$ | T           | Replace $x$ with a fresh variable/constant |
+| $\exists x. P(x)$ | F           | Replace $x$ with an arbitrary term         |
+
+**Key distinction:** 
+* Universal quantifier: may need to be applied to every relevant term. 
+* Existential quantifier: introduce a fresh witness when true. 
+* For a false universal or a true existential, a fresh counterexample/witness is introduced. 
+### Saturated tableaux 
+A tableau is saturated when no applicable tableau rule remains. 
+How to interpret the result: 
+* All branches closed: the initial formula is valid (if the root was $A^F$). 
+* Open branches: each open branch provides a counterexample. 
+* Collect the atomic formulas on an open branch to construct its assignment. 
+
+If the root is $A^T$, open branches instead provide satisfying assignments for $A$.  
+
+## 5. Unification
+Unification is the process of finding substitutions that make two terms identical.
+A **substitution** replaces variables with terms.
+
+Example:
+$A = f(X, g(Y, X))$
+$B = f(Y, Z)$
+
+To unify:
+1. Match corresponding arguments.
+2. From the first arguments: $X = Y$.
+3. Substitute $Y$ for $X$ in the second arguments.
+4. Obtain $Z = g(Y, Y)$.
+
+The resulting substitution is:
+
+$\sigma = \{X \mapsto Y, Z \mapsto g(Y, Y)\}$
+
+### Most General Unifier (MGU)
+An MGU is a unifier that makes the fewest necessary restrictions.
+* **MGU:** Most general substitution that makes two terms identical.
+* **Unifier:** Any substitution that makes two terms identical.
+* A non-MGU contains additional restrictions.
+
+Example:
+$\sigma = \{X \mapsto Y, Z \mapsto g(Y, Y)\}$
+A more specific unifier is:
+$\sigma' = \{X \mapsto a, Y \mapsto a, Z \mapsto g(a, a)\}$
+
+The second substitution is not most general because it unnecessarily replaces $Y$ with a specific constant.
+
+### Unification rules
+
+| Situation                  | Action                        |
+| -------------------------- | ----------------------------- |
+| Same variable              | No substitution needed        |
+| Variable vs. term          | Substitute variable with term |
+| Same function symbol       | Unify corresponding arguments |
+| Different function symbols | Unification fails             |
+| Different constants        | Unification fails             |
+| Occurs check fails         | Unification fails             |
+**Occurs check:** A variable cannot be substituted with a term containing that same variable.
+Example:
+$X = f(X)$
+This cannot be unified (in standard finite-term unification).
+
+## 6. Resolution Calculus
+Resolution is a proof technique based on contradiction. It is particularly useful in propositional and first-order logic.
+### Basic resolution rule
+Given two clauses containing complementary literals:
+$(A \lor P),\quad (B \lor \neg P)$
+Resolve them by removing $P$ and $\neg P$:
+$A \lor B$
+
+Example:
+$(P \lor Q),\quad (\neg P \lor R)$
+Result:
+$Q \lor R$
+### Resolution in First-Order Logic
+First-order resolution additionally requires unification.
+
+Example:
+$P(X) \lor Q(X)$
+$\neg P(a) \lor R(a)$
+First unify:
+$\sigma = \{X \mapsto a\}$$
+Then resolve:
+$Q(a) \lor R(a)$
+### General proof procedure
+To prove that $A$ is valid using resolution:
+1. Negate the formula: $\neg A$.
+2. Convert the formula into a suitable normal form.
+3. Eliminate existential quantifiers using Skolemization.
+4. Convert into clauses (CNF).
+5. Apply resolution repeatedly.
+6. Try to derive the empty clause.
+$\square$
+The empty clause represents a contradiction.
+
+| Result | Meaning |
+| --- | --- |
+| Empty clause derived | Negation is unsatisfiable; original formula is valid |
+| No empty clause derived | No proof of validity obtained |
+### Skolemization
+Skolemization removes existential quantifiers by replacing existential variables with:
+* **Skolem constants:** If no preceding universal variables exist.
+* **Skolem functions:** If existential variables depend on preceding universal variables.
+Examples:
+$\exists x. P(x) \quad \Rightarrow \quad P(a)$
+$\forall x. \exists y. R(x, y) \quad \Rightarrow \quad \forall x. R(x, f(x))$
+The Skolem function represents a witness that may depend on $x$.
+**Important:** Skolemization preserves satisfiability, not necessarily logical equivalence.
+
+
+
+## 7. Logical Systems and Derivation Relations
+A logical system can be described by:
+$\langle \mathcal{L}, \mathcal{M}, \models \rangle$
+
+| Component     | Meaning                   |
+| ------------- | ------------------------- |
+| $\mathcal{L}$ | Language: set of formulas |
+| $\mathcal{M}$ | Set of models             |
+| $\models$     | Satisfaction relation     |
+### Satisfaction
+$M \models A$
+Means model $M$ satisfies formula $A$.
+### Semantic entailment
+$\Gamma \models A$
+Means every model satisfying all formulas in $\Gamma$ also satisfies $A$.
+### Syntactic derivation
+$\Gamma \vdash A$
+Means $A$ can be formally derived from assumptions $\Gamma$.
+### Properties of derivation relations
+
+| Property | Definition |
+| --- | --- |
+| Proof-reflexivity | If $A \in \Gamma$, then $\Gamma \vdash A$. |
+| Monotonicity | If $\Gamma \vdash A$, then $\Gamma \cup \Delta \vdash A$. |
+| Proof-transitivity | If $\Gamma \vdash A$ and $\Gamma \cup \{A\} \vdash B$, then $\Gamma \vdash B$. |
+These properties describe how assumptions and derivations behave.
+
+## 8. Important Relationships and Exam Checklist
+### Logical relationships
+
+| Statement | Equivalent statement |
+| --- | --- |
+| $A$ is valid | $\neg A$ is unsatisfiable |
+| $A$ is unsatisfiable | $\neg A$ is valid |
+| $A$ is satisfiable | At least one model/assignment satisfies $A$ |
+| $A$ is not valid | There exists a counterexample |
+| $A$ is a theorem | $\vdash A$ |
+| $A$ follows from $\Gamma$ | $\Gamma \vdash A$ (syntactically) |
+### Which method should I use?
+
+| Task                                             | Method                       |
+| ------------------------------------------------ | ---------------------------- |
+| Evaluate a formula                               | Truth table                  |
+| Find satisfying assignments                      | Truth table or tableau       |
+| Disprove validity                                | Counterexample               |
+| Prove validity                                   | Natural deduction or tableau |
+| Prove a formula using assumptions                | Natural deduction            |
+| Find a counterexample systematically             | Tableau                      |
+| Make two terms identical                         | Unification                  |
+| Prove first-order validity through contradiction | Resolution                   |
+| Describe objects and relationships               | First-order logic            |
+| Construct a mathematical interpretation          | First-order model            |
+### Common exam mistakes
+* **Implication:** Remember that $P \Rightarrow Q$ is false only when $P = T, Q = F$.
+* **Quantifiers:** Do not confuse $\forall$ (all) with $\exists$ (at least one).
+* **Free variables:** A formula with free variables is not a closed sentence.
+* **Natural Deduction:** Always discharge assumptions correctly.
+* **Tableaux:** One open branch is sufficient to disprove validity.
+* **Tableaux:** An open branch under $A^F$ represents a falsifying assignment.
+* **Unification:** Do not make unnecessary substitutions when finding an MGU.
+* **Resolution:** Deriving the empty clause proves that the original negated formula is unsatisfiable.
+* **Skolemization:** Existential witnesses may depend on preceding universal variables.
