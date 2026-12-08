@@ -241,9 +241,7 @@ $$P(X = x, Y = y) = P(Y = y \mid X = x) P(X = x).$$
 **Exam trap:** Always identify what the input data represents before interpreting code. The same array operation can mean different things depending on whether the array stores a joint or conditional distribution.
 
 ---
-
 ## 9. Fast exam checklist
-
 1. **Identify the representation:** joint $P(X, Y)$, conditional $P(Y \mid X)$, or marginal $P(X)$?
 2. **Translate the event:** list all value combinations that satisfy it.
 3. **Marginal?** Sum out every unspecified variable.
