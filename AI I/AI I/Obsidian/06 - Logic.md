@@ -340,12 +340,10 @@ Skolemization removes existential quantifiers by replacing existential variables
 * **Skolem constants:** If no preceding universal variables exist.
 * **Skolem functions:** If existential variables depend on preceding universal variables.
 Examples:
-$\exists x. P(x) \quad \Rightarrow \quad P(a)$
-$\forall x. \exists y. R(x, y) \quad \Rightarrow \quad \forall x. R(x, f(x))$
+- $\exists x. P(x) \quad \Rightarrow \quad P(a)$
+- $\forall x. \exists y. R(x, y) \quad \Rightarrow \quad \forall x. R(x, f(x))$
 The Skolem function represents a witness that may depend on $x$.
 **Important:** Skolemization preserves satisfiability, not necessarily logical equivalence.
-
-
 
 ## 7. Logical Systems and Derivation Relations
 A logical system can be described by:
