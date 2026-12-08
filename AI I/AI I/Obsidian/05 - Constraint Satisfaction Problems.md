@@ -132,3 +132,14 @@ Decomposition 1.0 Disconnected Constraint Graphs
 
 ### 8.7 Conclusion & Summary
 
+V = {a,b,c}
+
+D_a = {1,2,3,4}
+D_b = {1,2,3,4,5}
+D_c = {1,2,3,4,5,6}
+
+C: /
+
+Solution: 
+partial Solution: (a,b) = (4,5) or (4, $\perp$)
+a possible solution = (a,b,c) = ($\perp$, $\perp$, $\perp$) - auch möglich?? 
