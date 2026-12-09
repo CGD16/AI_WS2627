@@ -4,6 +4,7 @@ exam questions:
 - predicate functions
 - give a n-ary-model (Definition 9.5.6 & Example 5.8)
 	- auf Notationen achten
+- logical system: satisfy ... memorize the definitions, (!!! some vs every model) and (dis-)prove
 
 ## 1. Propositional Logic
 ### Basic connectives
