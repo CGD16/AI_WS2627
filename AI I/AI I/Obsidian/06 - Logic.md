@@ -1,3 +1,9 @@
+we are dealing with propositional logic, natural logic (FOL), description logic
+
+exam questions: 
+- predicate functions
+- give a n-ary-model (Definition 9.5.6 & Example 5.8)
+	- auf Notationen achten
 
 ## 1. Propositional Logic
 ### Basic connectives
@@ -11,6 +17,7 @@
 | `P ⇔ Q` | Equivalence | P iff Q      |
 | `⊤`     | True        | Always true  |
 | `⊥`     | False       | Always false |
+
 ### Truth conditions
 
 | Formula               | True when                         |
@@ -22,6 +29,51 @@
 | $P \Leftrightarrow Q$ | P and Q have the same truth value |
 **Important:** An implication $P \Rightarrow Q$ is only false when $P = T$ and $Q = F$.
 
+
+**In Lecture**
+### Negation ($\neg A$)
+
+| $I_\varphi(A)$ | $I_\varphi(\neg A)$ |
+| :---: | :---: |
+| $\text{F}$ | $\text{T}$ |
+| $\text{T}$ | $\text{F}$ |
+
+### Konjunktion ($A \land B$)
+
+| $I_\varphi(A) \setminus I_\varphi(B)$ | $\text{F}$ | $\text{T}$ |
+| :---: | :---: | :---: |
+| **$\text{F}$** | $\text{F}$ | $\text{F}$ |
+| **$\text{T}$** | $\text{F}$ | $\text{T}$ |
+
+### Disjunktion ($A \lor B$)
+
+| $I_\varphi(A) \setminus I_\varphi(B)$ | $\text{F}$ | $\text{T}$ |
+| :---: | :---: | :---: |
+| **$\text{F}$** | $\text{F}$ | $\text{T}$ |
+| **$\text{T}$** | $\text{T}$ | $\text{T}$ |
+
+### Implikation ($A \Rightarrow B$)
+
+| $I_\varphi(A) \setminus I_\varphi(B)$ | $\text{F}$ | $\text{T}$ |
+| :---: | :---: | :---: |
+| **$\text{F}$** | $\text{T}$ | $\text{T}$ |
+| **$\text{T}$** | $\text{F}$ | $\text{T}$ |
+
+
+**Formulas in Mathematical Notation**
+$$
+I_\varphi : \left\{
+	\begin{array}{lcl|l}
+		P & \mapsto & \varphi(P) & \\
+		\neg A & \mapsto & \begin{cases} T & \text{iff } I_\varphi(A) = F \\ F & \text{othw.} \end{cases} & 1 - I_\varphi(A) \\
+		A \land B & \mapsto & & I_\varphi(A) \cdot I_\varphi(B) \\
+		A \lor B & \mapsto & & \min(1, I_\varphi(A) + I_\varphi(B)) \\
+		A \Rightarrow B & \mapsto & & 1 \text{ iff } I_\varphi(A) \leq I_\varphi(B) \\
+		A \Leftrightarrow B & \mapsto & \begin{cases} T & \text{iff } I_\varphi(A) = I_\varphi(B) \\ F & \text{othw.} \end{cases} & 
+	\end{array}
+\right.
+$$
+
 ### Important equivalences
 | Equivalence     | Formula                                            |
 | --------------- | -------------------------------------------------- |
@@ -32,15 +84,20 @@
 | Contraposition  | $P \Rightarrow Q \equiv \neg Q \Rightarrow \neg P$ |
 | Commutativity   | $P \land Q \equiv Q \land P$                       |
 | Commutativity   | $P \lor Q \equiv Q \lor P$                         |
+// using de Morgan to transform a formula into a NNF or transform CNF to DNF and DNF to CNF
+
 
 ### Validity and satisfiability
-| Property          | Definition                          |
-| ----------------- | ----------------------------------- |
-| Valid (tautology) | True under every assignment         |
-| Satisfiable       | True under at least one assignment  |
-| Unsatisfiable     | False under every assignment        |
-| Falsifiable       | False under at least one assignment |
-Important relationships:
+| Property          | Definition                          |                                  |
+| ----------------- | ----------------------------------- | -------------------------------- |
+| true              | $\phi(A) = T$                       |                                  |
+| falsifies         | $\phi(A) = F$                       |                                  |
+| Satisfiable       | True under at least one assignment  | sometimes true + sometimes false |
+| Valid (tautology) | True under every assignment         | always true                      |
+| Falsifiable       | False under at least one assignment | sometimes true + sometimes false |
+| Unsatisfiable     | False under every assignment        | always false                     |
+
+**Important relationships:**
 * Valid $\Rightarrow$ satisfiable. 
 * Unsatisfiable $\Leftrightarrow$ its negation is valid. 
 * A formula can be satisfiable but not valid. 
@@ -51,7 +108,42 @@ Important relationships:
 * **To disprove validity:** provide one falsifying assignment (counterexample). 
 * **To prove satisfiability:** provide one satisfying assignment. 
 * **To prove unsatisfiability:** show that no assignment satisfies the formula.
-  
+
+**Assignment 7.3**
+For example, assume we want to model whether you are late for work. We might use the following propositional variables with a specific intended meaning:
+- `L`: you are late for work 
+- `0`: you oversleep
+- `AB`: your alarm clock is broken
+- `T`: there is a lot of traffic on your way to work 
+$\phi: \{L, O, AB, T\} \rightarrow D_0 = \{0, 1\} = \{F, T\}$
+- another Example
+	- if in the exam any problem ask you to give an assignment to the propositional variables
+		- a function from variables to Boolean are ...
+			- ... $\phi(0) = T$
+			- ... $\phi(AB) = T$
+			- ... $\phi(L) = T$
+			- ... $\phi(T) = F$
+		- function as truth tables are sufficient as well 
+		- $\phi(P) = T \text{ for } P \in \{0,AB,L\}$
+		  otherwise // $\phi(P) = F \text{ for } P \in \{T\}$
+- another example
+	- $$
+\begin{aligned}
+I_\varphi((O \lor I) \Rightarrow L) &= \begin{cases} 
+1 & \text{iff } I_\varphi(O \lor I) \leq I_\varphi(L) \\ 
+0 & \text{otherwise} 
+\end{cases} \\
+&= \begin{cases} 
+1 & \text{iff } \min(1, I_\varphi(O) + I_\varphi(I)) \leq I_\varphi(L) \\ 
+0 & \text{otherwise} 
+\end{cases} \\
+&= \begin{cases} 
+1 & \text{iff } \min(1, 1 + 0) \leq 1 \\ 
+0  
+\end{cases} \\
+&= 1
+\end{aligned}
+$$
 
 ### CNF and DNF 
 #### Conjunctive Normal Form (CNF) 
@@ -71,10 +163,11 @@ Important relationships:
 	
 Alternative:** A DNF can be constructed from satisfying assignments; a CNF can be constructed from falsifying assignments.
 
-  
-
 ## 2. First-Order Logic (Predicate Logic)
 First-order logic extends propositional logic by introducing **objects, predicates, functions and quantifiers**.
+First-order logic $<\Sigma^f,\Sigma^p>$ consists of a set of function constants / k-ary functions ($\Sigma^{f}$) and predicates ($\Sigma^{p}$)  
+.... tbd ...
+
 ### Basic components
 
 | Component  | Meaning                          | Example                |
@@ -165,19 +258,41 @@ A proof consists of:
 | Negation $\neg$ | $\neg I$ | — |
 | Universal $\forall$ | $\forall I$ | $\forall E$ |
 | Existential $\exists$ | $\exists I$ | $\exists E$ |
-### Important rules explained
+### Important rules explained (Sequent-Style Rules for Natural Deduction) and Fitch??
+### Important rules
+
+#### Structural rules & Axioms
+* $\text{Ax}$ (Axiom), $\text{weaken}$ (Weakening), $\text{TND}$ (Tertium non datur):
+  $\dfrac{}{\Gamma, \mathbf{A} \vdash \mathbf{A}} \; {\text{Ax}} \qquad \dfrac{\Gamma \vdash \mathbf{B}}{\Gamma, \mathbf{A} \vdash \mathbf{B}} \; {\text{weaken}} \qquad \dfrac{}{\Gamma \vdash \mathbf{A} \lor \neg \mathbf{A}} \; {\text{TND}}$
+
 #### Conjunction
 * $\land I$: If you have $P$ and $Q$, conclude $P \land Q$.
+  $\dfrac{\Gamma \vdash \mathbf{A} \quad \Gamma \vdash \mathbf{B}}{\Gamma \vdash \mathbf{A} \land \mathbf{B}} \; {\land I}$
+
 * $\land E$: From $P \land Q$, conclude either $P$ or $Q$.
+  $\dfrac{\Gamma \vdash \mathbf{A} \land \mathbf{B}}{\Gamma \vdash \mathbf{A}} \; {\land E_l} \qquad \dfrac{\Gamma \vdash \mathbf{A} \land \mathbf{B}}{\Gamma \vdash \mathbf{B}} \; {\land E_r}$
+
 #### Disjunction
 * $\lor I$: From $P$, conclude $P \lor Q$.
+  $\dfrac{\Gamma \vdash \mathbf{A}}{\Gamma \vdash \mathbf{A} \lor \mathbf{B}} \; {\lor I_l} \qquad \dfrac{\Gamma \vdash \mathbf{B}}{\Gamma \vdash \mathbf{A} \lor \mathbf{B}} \; {\lor I_r}$
+
 * $\lor E$: Use case distinction. If both cases $P$ and $Q$ lead to $R$, then $P \lor Q$ leads to $R$.
+  $\dfrac{\Gamma \vdash \mathbf{A} \lor \mathbf{B} \quad \Gamma, \mathbf{A} \vdash \mathbf{C} \quad \Gamma, \mathbf{B} \vdash \mathbf{C}}{\Gamma \vdash \mathbf{C}} \; {\lor E}$
+
 #### Implication
 * $\Rightarrow I$: Assume $P$, derive $Q$, then conclude $P \Rightarrow Q$. Discharge the assumption.
+  $\dfrac{\Gamma, \mathbf{A} \vdash \mathbf{B}}{\Gamma \vdash \mathbf{A} \Rightarrow \mathbf{B}} \; {{\Rightarrow}I}$
+
 * $\Rightarrow E$ (Modus Ponens): From $P \Rightarrow Q$ and $P$, conclude $Q$.
+  $\dfrac{\Gamma \vdash \mathbf{A} \Rightarrow \mathbf{B} \quad \Gamma \vdash \mathbf{A}}{\Gamma \vdash \mathbf{B}} \; {{\Rightarrow}E}$
+
 #### Negation
-* $\neg I$: Assume $P$, derive a contradiction $\bot$, conclude $\neg P$.
-* $\text{false}I$: From $P$ and $\neg P$, derive $\bot$.
+* $\neg I$ (and $\neg E$): Assume $P$, derive a contradiction $\bot$ (here $F$), conclude $\neg P$.
+  $\dfrac{\Gamma, \mathbf{A} \vdash F}{\Gamma \vdash \neg \mathbf{A}} \; {\neg I} \qquad \dfrac{\Gamma \vdash \neg\neg \mathbf{A}}{\Gamma \vdash \mathbf{A}} \; {\neg E}$
+
+* $\text{false}I$ ($FI$, and $FE$): From $P$ and $\neg P$, derive $\bot$ (here $F$).
+  ${FI} \; \dfrac{\Gamma \vdash \neg \mathbf{A} \quad \Gamma \vdash \mathbf{A}}{\Gamma \vdash F} \qquad {FE} \; \dfrac{\Gamma \vdash F}{\Gamma \vdash \mathbf{A}}$
+
 #### Universal quantifier
 * $\forall E$: From $\forall x. P(x)$, conclude $P(c)$ for any term $c$.
 * $\forall I$: From $P(c)$, conclude $\forall x. P(x)$, provided $c$ is arbitrary and does not depend on an undischarged assumption.
@@ -300,7 +415,7 @@ This cannot be unified (in standard finite-term unification).
 
 ## 6. Resolution Calculus
 Resolution is a proof technique based on contradiction. It is particularly useful in propositional and first-order logic.
-### Basic resolution rule
+#### Basic resolution rule
 Given two clauses containing complementary literals:
 $(A \lor P),\quad (B \lor \neg P)$
 Resolve them by removing $P$ and $\neg P$:
@@ -310,7 +425,7 @@ Example:
 $(P \lor Q),\quad (\neg P \lor R)$
 Result:
 $Q \lor R$
-### Resolution in First-Order Logic
+#### Resolution in First-Order Logic
 First-order resolution additionally requires unification.
 
 Example:
@@ -320,7 +435,7 @@ First unify:
 $\sigma = \{X \mapsto a\}$$
 Then resolve:
 $Q(a) \lor R(a)$
-### General proof procedure
+#### General proof procedure
 To prove that $A$ is valid using resolution:
 1. Negate the formula: $\neg A$.
 2. Convert the formula into a suitable normal form.
@@ -335,7 +450,7 @@ The empty clause represents a contradiction.
 | --- | --- |
 | Empty clause derived | Negation is unsatisfiable; original formula is valid |
 | No empty clause derived | No proof of validity obtained |
-### Skolemization
+#### Skolemization
 Skolemization removes existential quantifiers by replacing existential variables with:
 * **Skolem constants:** If no preceding universal variables exist.
 * **Skolem functions:** If existential variables depend on preceding universal variables.
