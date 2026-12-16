@@ -19,7 +19,7 @@ exam questions:
 | `⊤`     | True        | Always true  |
 | `⊥`     | False       | Always false |
 
-### Truth conditions
+### Truth conditions xx
 
 | Formula               | True when                         |
 | --------------------- | --------------------------------- |
@@ -61,7 +61,7 @@ exam questions:
 | **$\text{T}$** | $\text{F}$ | $\text{T}$ |
 
 
-**Formulas in Mathematical Notation**
+### **Formulas in Mathematical Notation** xx
 $$
 I_\varphi : \left\{
 	\begin{array}{lcl|l}
@@ -75,7 +75,8 @@ I_\varphi : \left\{
 \right.
 $$
 
-### Important equivalences
+### Important equivalences xx
+
 | Equivalence     | Formula                                            |
 | --------------- | -------------------------------------------------- |
 | Implication     | $P \Rightarrow Q \equiv \neg P \lor Q$             |
@@ -85,10 +86,12 @@ $$
 | Contraposition  | $P \Rightarrow Q \equiv \neg Q \Rightarrow \neg P$ |
 | Commutativity   | $P \land Q \equiv Q \land P$                       |
 | Commutativity   | $P \lor Q \equiv Q \lor P$                         |
+|                 |                                                    |
 // using de Morgan to transform a formula into a NNF or transform CNF to DNF and DNF to CNF
 
 
-### Validity and satisfiability
+### Validity and satisfiability xx
+
 | Property          | Definition                          |                                  |
 | ----------------- | ----------------------------------- | -------------------------------- |
 | true              | $\phi(A) = T$                       |                                  |
@@ -146,7 +149,7 @@ I_\varphi((O \lor I) \Rightarrow L) &= \begin{cases}
 \end{aligned}
 $$
 
-### CNF and DNF 
+### CNF and DNF xx 
 #### Conjunctive Normal Form (CNF) 
 * AND of OR-clauses. 
 * **Example:** $(P \lor Q) \land (\neg P \lor R)$. 
@@ -164,7 +167,7 @@ $$
 	
 Alternative:** A DNF can be constructed from satisfying assignments; a CNF can be constructed from falsifying assignments.
 
-## 2. First-Order Logic (Predicate Logic)
+## 2. First-Order Logic (Predicate Logic)  xx
 First-order logic extends propositional logic by introducing **objects, predicates, functions and quantifiers**.
 First-order logic $<\Sigma^f,\Sigma^p>$ consists of a set of function constants / k-ary functions ($\Sigma^{f}$) and predicates ($\Sigma^{p}$)  
 .... tbd ...
@@ -178,7 +181,7 @@ First-order logic $<\Sigma^f,\Sigma^p>$ consists of a set of function constants 
 | Function   | Maps objects to objects          | $\text{mother}(x)$     |
 | Predicate  | Describes a property or relation | $\text{Person}(x)$     |
 | Quantifier | Specifies how many objects       | $\forall x, \exists x$ |
-### Arity
+### Arity  xx
 The arity specifies how many arguments a symbol takes.
 
 | Symbol           | Arity | Example  |
@@ -260,7 +263,7 @@ A proof consists of:
 | Universal $\forall$ | $\forall I$ | $\forall E$ |
 | Existential $\exists$ | $\exists I$ | $\exists E$ |
 ### Important rules explained (Sequent-Style Rules for Natural Deduction) and Fitch??
-### Important rules
+### Important rules xx
 
 #### Structural rules & Axioms
 * $\text{Ax}$ (Axiom), $\text{weaken}$ (Weakening), $\text{TND}$ (Tertium non datur):
@@ -300,7 +303,7 @@ A proof consists of:
 #### Existential quantifier
 * $\exists I$: From $P(c)$, conclude $\exists x. P(x)$.
 * $\exists E$: Introduce a fresh constant $c$ for the existential witness, derive the desired conclusion, and ensure $c$ does not occur in the conclusion or other undischarged assumptions.
-### General proof strategy
+### General proof strategy xx
 
 | Goal                    | Strategy                               |
 | ----------------------- | -------------------------------------- |
@@ -327,7 +330,7 @@ To prove that $A$ is valid:
 | All branches closed      | $A$ is valid                             |
 | At least one open branch | $A$ is not valid                         |
 | Open branch              | Provides a falsifying assignment for $A$ |
-A branch closes if it contains a contradiction, e.g.: $P^T,\ P^F$
+6A branch closes if it contains a contradiction, e.g.: $P^T,\ P^F$
 ### Propositional tableau rules 
 The following table shows how formulas are decomposed. 
 

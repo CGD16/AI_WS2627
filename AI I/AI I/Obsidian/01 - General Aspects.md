@@ -11,14 +11,14 @@
 	- a set A of actions 
 	- an agents function f: P -> A that maps from percept histories to actions
 
-4.3 Good Behaviour
+4.3 Good Behavior
 Rationality
 - trying to design agents that are successful, where the agent's action maximizes the expected value of the performance measure given the percept sequence to date
 
 Autonomous
 - if it does not rely on the rely on the designer's prior knowledge about the environment
 
-PEAS - describung the task environment (Example: Chess / Medical diagnosis)
+PEAS - describing the task environment (Example: Chess / Medical diagnosis)
 - P (performance measure) {win, loss, draw} / {accuracy of diagnosis}
 - E (environment) {game board} / {patient, staff}
 - A (actuators) {moves} / {display questions, diagnoses}
@@ -28,7 +28,7 @@ PEAS - describung the task environment (Example: Chess / Medical diagnosis)
 - fully observable
 	- if action a its sensors give it access to the complete state of the environment at any point; else partially observable
 - deterministic
-	- if the next state of the environment is completly determined by the current state; else stochastic 
+	- if the next state of the environment is completely determined by the current state; else stochastic 
 - episodic
 	- ???
 - dynamic
