@@ -18,8 +18,8 @@ exam questions:
 | `P ⇔ Q` | Equivalence | P iff Q      |
 | `⊤`     | True        | Always true  |
 | `⊥`     | False       | Always false |
-
-### Truth conditions xx
+- propositions: $\neg P, P \land Q, P \lor Q, P \implies Q, \top, \perp$
+### Truth conditions
 
 | Formula               | True when                         |
 | --------------------- | --------------------------------- |
@@ -30,8 +30,6 @@ exam questions:
 | $P \Leftrightarrow Q$ | P and Q have the same truth value |
 **Important:** An implication $P \Rightarrow Q$ is only false when $P = T$ and $Q = F$.
 
-
-**In Lecture**
 ### Negation ($\neg A$)
 
 | $I_\varphi(A)$ | $I_\varphi(\neg A)$ |
@@ -61,7 +59,7 @@ exam questions:
 | **$\text{T}$** | $\text{F}$ | $\text{T}$ |
 
 
-### **Formulas in Mathematical Notation** xx
+### **Formulas in Mathematical Notation**
 $$
 I_\varphi : \left\{
 	\begin{array}{lcl|l}
@@ -75,7 +73,7 @@ I_\varphi : \left\{
 \right.
 $$
 
-### Important equivalences xx
+### Important equivalences
 
 | Equivalence     | Formula                                            |
 | --------------- | -------------------------------------------------- |
@@ -90,7 +88,7 @@ $$
 // using de Morgan to transform a formula into a NNF or transform CNF to DNF and DNF to CNF
 
 
-### Validity and satisfiability xx
+### Validity and satisfiability
 
 | Property          | Definition                          |                                  |
 | ----------------- | ----------------------------------- | -------------------------------- |
@@ -149,7 +147,7 @@ I_\varphi((O \lor I) \Rightarrow L) &= \begin{cases}
 \end{aligned}
 $$
 
-### CNF and DNF xx 
+### CNF and DNF
 #### Conjunctive Normal Form (CNF) 
 * AND of OR-clauses. 
 * **Example:** $(P \lor Q) \land (\neg P \lor R)$. 
@@ -167,7 +165,7 @@ $$
 	
 Alternative:** A DNF can be constructed from satisfying assignments; a CNF can be constructed from falsifying assignments.
 
-## 2. First-Order Logic (Predicate Logic)  xx
+## 2. First-Order Logic (Predicate Logic)
 First-order logic extends propositional logic by introducing **objects, predicates, functions and quantifiers**.
 First-order logic $<\Sigma^f,\Sigma^p>$ consists of a set of function constants / k-ary functions ($\Sigma^{f}$) and predicates ($\Sigma^{p}$)  
 .... tbd ...
@@ -317,13 +315,18 @@ A proof consists of:
 **Exam tip:** Always mark assumptions and clearly indicate which assumptions are discharged by introduction rules.
 
 
-## 4. Tableau Calculus
+## 4. Tableau Calculus (Wichtig für Klausur)
 Tableau Calculus is a proof method that systematically decomposes formulas into simpler formulas. It is commonly used to prove validity or find counterexamples.
 ### Basic procedure 
-To prove that $A$ is valid: 
-1. Start with $A^F$ (assume that $A$ is false). 
-2. Apply the tableau rules until all branches are saturated. 
-3. Check whether all branches close. 
+- To prove that $A$ is **valid**: 
+	1. Start with $A^F$ (assume that $A$ is false). 
+	2. Apply the tableau rules until all branches are saturated. 
+	3. Check whether all branches close. 
+
+- To prove that $A$ is **satisfiable**: 
+	1.  Start with $A^T$ (assume that $A$ is true)
+	2. Apply the tableau rules until all branches are saturated. 
+	3. Check whether at least one branch is closed ($\perp$) and **at least one branch is open**. 
 
 | Result                   | Meaning                                  |
 | ------------------------ | ---------------------------------------- |
@@ -331,7 +334,7 @@ To prove that $A$ is valid:
 | At least one open branch | $A$ is not valid                         |
 | Open branch              | Provides a falsifying assignment for $A$ |
 6A branch closes if it contains a contradiction, e.g.: $P^T,\ P^F$
-### Propositional tableau rules 
+### Propositional tableau rules (can be transformed into Search Problem - Slide 349)
 The following table shows how formulas are decomposed. 
 
 | Formula           | Truth value | Decomposition           |
@@ -348,6 +351,12 @@ The following table shows how formulas are decomposed.
 **Important:** 
 * Same branch = both conditions must hold. 
 * Split branches = alternative possibilities. 
+* Slide 353 - Analytical Tableaux
+
+### Soundness
+- is basically looking to every formulae in isolation and do a induction prove over the satisfiable tablau.
+- transforming satisfiable tablau into a satisfiable tablau 
+
 ### First-Order tableau rules 
 In addition to propositional rules, quantifiers must be handled. 
 
@@ -429,6 +438,10 @@ Example:
 $(P \lor Q),\quad (\neg P \lor R)$
 Result:
 $Q \lor R$
+
+- $\square$ 
+
+
 #### Resolution in First-Order Logic
 First-order resolution additionally requires unification.
 
@@ -465,20 +478,45 @@ The Skolem function represents a witness that may depend on $x$.
 **Important:** Skolemization preserves satisfiability, not necessarily logical equivalence.
 
 ## 7. Logical Systems and Derivation Relations
-A logical system can be described by:
-$\langle \mathcal{L}, \mathcal{M}, \models \rangle$
+A logical system can be described by $\langle \mathcal{L}, \mathcal{M}, \models \rangle$
 
-| Component     | Meaning                   |
-| ------------- | ------------------------- |
-| $\mathcal{L}$ | Language: set of formulas |
-| $\mathcal{M}$ | Set of models             |
-| $\models$     | Satisfaction relation     |
+| Component     | Meaning                   | Examples                                                                             |
+| ------------- | ------------------------- | ------------------------------------------------------------------------------------ |
+| $\mathcal{L}$ | Language: set of formulas | {$p, p \land q, p \implies q, \dots$ }                                               |
+| $\mathcal{M}$ | Set of models             | $\{\phi_{1}, \phi_{2}, \dots \} \text{ mit } \phi_1 = \{p \mapsto T, q \mapsto F \}$ |
+| $\models$     | Satisfaction relation     | $\phi_1 \models p \text{ (wahr), aber } \phi_1 \not \models p \land q$               |
+- $\mathcal{L}$
+	- **Meaning:** $\mathcal{L}$ is the collection of all allowed, well-formed statements (formulas)
+	- **Example:** This contains all valid formulas of propositional logic 
+	  that is, individual variables like $p$ and $q$, as well as compound propositions like $A = p \lor q$
+- $\mathcal{M}$ - The Models (Set of all conceivable Situations)
+	- **Meaning:** A model $M$ is a concrete "world" or situation that determines what currently holds and what does not.
+	- **Example:** In propositional logic (Example 0.2), a model is simply a **truth assignment** ($\varphi$). For instance, a concrete model $M_1$ specifies: $p$ is true, $q$ is _false_. Another model $M_2$ specifies: $p$ is false, $q$ is false
+- $\vDash$ - The Satisfaction Relation ("Makes True")
+	- **Meaning:** The symbol $\vDash$ connects a model $M$ with a proposition $A$.  
+	- $M \vDash A$ is read as: **"In situation $M$, the statement $A$ is true"** (or: $M$ satisfies $A$).  
+	- $M \nvDash A$ means: **"In situation $M$, $A$ is false"**
+
+
 ### Satisfaction
 $M \models A$
 Means model $M$ satisfies formula $A$.
 ### Semantic entailment
 $\Gamma \models A$
 Means every model satisfying all formulas in $\Gamma$ also satisfies $A$.
+Wenn A wahr ist, muss B ebenfalls wahr sein.
+Das heißt:
+- A darf manchmal falsch sein.
+- B darf manchmal falsch sein.
+- Aber: A darf niemals wahr und B gleichzeitig falsch sein
+
+| A     | B     | Erlaubt? |
+| ----- | ----- | -------- |
+| True  | True  | Ja       |
+| True  | False | Nein     |
+| False | True  | Ja       |
+| False | False | Ja       |
+
 ### Syntactic derivation
 $\Gamma \vdash A$
 Means $A$ can be formally derived from assumptions $\Gamma$.
@@ -526,3 +564,11 @@ These properties describe how assumptions and derivations behave.
 * **Unification:** Do not make unnecessary substitutions when finding an MGU.
 * **Resolution:** Deriving the empty clause proves that the original negated formula is unsatisfiable.
 * **Skolemization:** Existential witnesses may depend on preceding universal variables.
+
+
+TBD:
+- Resolution (Unit Resolution)
+- DPLL slide 382
+- 
+
+
