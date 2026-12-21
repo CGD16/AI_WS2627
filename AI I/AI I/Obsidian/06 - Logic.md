@@ -377,7 +377,6 @@ How to interpret the result:
 * All branches closed: the initial formula is valid (if the root was $A^F$). 
 * Open branches: each open branch provides a counterexample. 
 * Collect the atomic formulas on an open branch to construct its assignment. 
-
 If the root is $A^T$, open branches instead provide satisfying assignments for $A$.  
 
 ## 5. Unification
