@@ -230,8 +230,11 @@ A first-order model is written as:
 $\mathcal{M} = \langle D, I \rangle$
 - $D$: A domain that has a variable assignment $\phi: V_i \rightarrow D_i$ 
 - $I$: An interpretation-function that receives a variable of a domain
-- Slide 403 - 405
-	- 405 von GPT besser erklären lassen (was wird eingegeben)
+- Slide 403 - 406
+	- 405-406 von GPT besser erklären lassen (was wird eingegeben)
+	- 406:
+		- j: John m: Mary but what are J, M
+		- predicate are relations??
 
 | Component | Meaning                       |
 | --------- | ----------------------------- |
