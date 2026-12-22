@@ -199,7 +199,7 @@ The arity specifies how many arguments a symbol takes.
 * Every person is an animal:
   $\forall x.\ \text{Person}(x) \Rightarrow \text{Animal}(x)$
 * Some person owns an animal: 
-  $\exists x. \exists y.\ \text{Person}(x) \land \text{Animal}(y) \land \text{Owns}(x, y)$
+  $\exists x. \exists y.\ \text{Person}(x) \land \text{Animal}(y) \land \text{Owns}(x, y)$x
 * No person is owned:
   $\forall x.\ \text{Person}(x) \Rightarrow \neg \exists y.\ \text{Owns}(y, x)$
 ### Negation of quantifiers
@@ -228,6 +228,10 @@ A signature specifies the available symbols:
 
 A first-order model is written as:
 $\mathcal{M} = \langle D, I \rangle$
+- $D$: A domain that has a variable assignment $\phi: V_i \rightarrow D_i$ 
+- $I$: An interpretation-function that receives a variable of a domain
+- Slide 403 - 405
+	- 405 von GPT besser erklären lassen (was wird eingegeben)
 
 | Component | Meaning                       |
 | --------- | ----------------------------- |
@@ -301,7 +305,7 @@ A proof consists of:
 #### Existential quantifier
 * $\exists I$: From $P(c)$, conclude $\exists x. P(x)$.
 * $\exists E$: Introduce a fresh constant $c$ for the existential witness, derive the desired conclusion, and ensure $c$ does not occur in the conclusion or other undischarged assumptions.
-### General proof strategy xx
+### General proof strategy
 
 | Goal                    | Strategy                               |
 | ----------------------- | -------------------------------------- |
@@ -521,10 +525,10 @@ $\Gamma \vdash A$
 Means $A$ can be formally derived from assumptions $\Gamma$.
 ### Properties of derivation relations
 
-| Property | Definition |
-| --- | --- |
-| Proof-reflexivity | If $A \in \Gamma$, then $\Gamma \vdash A$. |
-| Monotonicity | If $\Gamma \vdash A$, then $\Gamma \cup \Delta \vdash A$. |
+| Property           | Definition                                                                     |
+| ------------------ | ------------------------------------------------------------------------------ |
+| Proof-reflexivity  | If $A \in \Gamma$, then $\Gamma \vdash A$.                                     |
+| Monotonicity       | If $\Gamma \vdash A$, then $\Gamma \cup \Delta \vdash A$.                      |
 | Proof-transitivity | If $\Gamma \vdash A$ and $\Gamma \cup \{A\} \vdash B$, then $\Gamma \vdash B$. |
 These properties describe how assumptions and derivations behave.
 
@@ -568,6 +572,7 @@ These properties describe how assumptions and derivations behave.
 TBD:
 - Resolution (Unit Resolution)
 - DPLL slide 382
-- 
+- First order Predicate Logic
+	- free and bound variables (Slides 403, 404) 
 
 
